@@ -86,14 +86,584 @@ h1{margin:0 0 4px;font-size:25px;text-align:center;background:linear-gradient(90
 .res-table{width:100%;border-collapse:collapse;font-size:11px;text-align:center}
 .res-table th{color:#94a3b8;font-weight:normal;border-bottom:1px solid #334155;padding-bottom:3px}
 .res-table td{padding:3px 2px;font-weight:bold}
-.diff-up{color:#4ade80;font-size:10px;margin-left:3px}
-.diff-dn{color:#f87171;font-size:10px;margin-left:3px}
 .stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;font-size:11px}
 @media(max-width:650px){.stage-grid,.info-grid{grid-template-columns:1fr}}
 .stage-card{background:rgba(15,23,42,.8);border:2px solid #334155;border-radius:8px;padding:6px 8px;cursor:pointer;transition:.15s;touch-action:auto}
 .stage-card.active{border-color:#22c55e;background:rgba(34,197,94,.15)}
 .stage-card-title{font-size:12px;font-weight:bold;color:#4ade80;margin-bottom:2px}
-initPeer();
-requestAnimationFrame(animate);
+.stage-card-desc{font-size:10px;color:#94a3b8;line-height:1.3}
+.info-card{background:rgba(15,23,42,.75);padding:6px 9px;border-radius:8px;border-left:3px solid #38bdf8}
+.info-card h3{margin:0 0 2px;font-size:12px;color:#38bdf8}
+.info-card ul{margin:0;padding-left:15px;line-height:1.35;color:#e2e8f0}
+.controls-bar{background:rgba(15,23,42,.8);padding:5px;border-radius:6px;font-size:11px;text-align:center;color:#94a3b8;margin-bottom:8px}
+#start-btn{display:block;width:100%;max-width:280px;margin:0 auto;padding:11px;font-size:16px;font-weight:bold;color:#0f172a;background:linear-gradient(90deg,#38bdf8,#22c55e);border:none;border-radius:8px;cursor:pointer;box-shadow:0 4px 15px rgba(56,189,248,.4);touch-action:auto}
+#start-btn:hover{transform:scale(1.02)}
+#damage-flash{background:rgba(239,68,68,.35);opacity:0;transition:opacity .15s;z-index:1}
+
+
+
+
+
+
+
+
+
+MY HP: 100 / 100 Lv.1
+
+ATK: 100% / 敵ATK: 100%
+
+
+SQUAD (近づいて [F]/救急箱 で蘇生)
+
+
+
+TEAM SCORE: 0 ☀️昼
+SR解放まで: あと 500 点
+次のボスまで: あと 2500 点
+
+
+ステージ: リアルキャニオン (1人)
+敵数: 0/15 | 箱まで: 0:15
+
+
+👑 ジャンボ・ねこみみロボ
+
+BGM: ONSFX: ON
+
+🗺️ RADAR ([M]拡大)
+
+▲自分●味方■箱✚救急●敵◆中ボス★ボス
+
+
+
+
+はしご: [W]/[Space] 登る / [S] 降りる
+
+救急箱[F]: 0個 / 手榴弾[G]: 1個 / スライディング[Shift]: OK
+1-5:武器 / [Shift]スライディング / [M]マップ / [F]蘇生・救急箱 / [R]リロード
+
+[1] HANDGUN12 / 60
+
+
+蘇生/
+救急箱
+SLIDE
+MAP
+
+
+移動スティック
+
+
+
+
+武器
+切替
+ZOOM
+RELOAD
+
+
+手榴弾
+JUMP
+SHOT
+
+
+
+視点移動パッド
+✚
+
+
+
+
+
+SUNNY CANYON FPS 4P CO-OP
+最大4人オンライン協力＆PC・スマホ両対応！部屋IDを共有して友達と出撃しよう！
+
+🤝 最大4人オンライン協力プレイ（P2P通信）現在: 1 / 4 人
+
+① ホスト（最大3人のフレンドを招待可能）部屋ID: 発行中... コピー
+② ゲスト（ホストの部屋IDを入力して参加） 参加する
+
+状態: ソロ待機中（1〜4人でいつでも出撃できます）
+
+
+📊 今回の戦績リザルト（前回記録・自己ベスト比較）
+
+項目	今回の記録	前回の記録	自己ベスト
+
+1. リアルキャニオン天然の岩場・石積みの塀・草原が広がる王道フィールド。
+2. ボクセル・クラフトマイクラ風のドット絵ブロックで構成されたカクカクの世界！
+3. 階段と空中回廊の要塞大階段・空中ブリッジ・3層タワーが立体的に繋がる要塞！
+
+
+
+【🤝 4人協力＆📱 スマホデュアル操作】
+• 🤝 オンライン協力: チームスコア共有・ダウンした味方に近づいて[F]（スマホは蘇生/救急箱）で蘇生！
+• 🌙 レア夜化＆中ボス: ごく稀に訪れる夜の中ボス撃破で10種の運命ルーレット発動！
+【スライディング回避・LvUP・戦績比較】
+• 💨 スライディング: 低い姿勢で高速移動！ボス突進を緊急回避！
+• ⬆️ 1500点ごとにLvUP: 攻撃力UP＆最大HP+15！
+• 👑 2500点ごとにボス襲来: 5000点〜高速突進！10000点〜敵全体強化！
+PC: WASD移動 / Shiftスライディング / Spaceジャンプ / 左クリック攻撃 | スマホ: 左スティック移動＆右パッド視点操作
+出撃する！
+
+
+
+window.onerror = function(msg, src, line) {
+let box = document.getElementById('err-banner');
+if (!box) {
+box = document.createElement('div');
+box.id = 'err-banner';
+box.style.cssText = 'position:fixed;bottom:8px;left:8px;background:rgba(220,38,38,.9);color:#fff;padding:6px 10px;border-radius:6px;font-size:11px;z-index:9999;pointer-events:none';
+document.body.appendChild(box);
+}
+box.textContent = 'ERR: ' + msg + ' (L' + line + ')';
+};
+window.addEventListener('DOMContentLoaded', function() {
+const $ = id => document.getElementById(id);
+const M = Math, R = () => M.random(), F = M.floor;
+if (typeof THREE === 'undefined') {
+$('coop-status').textContent = 'エラー: 3Dエンジン(Three.js)の読み込みがネットワーク制限でブロックされました。';
+$('coop-status').style.color = '#f87171';
+return;
+}
+const T = THREE;
+class SoundEngine {
+constructor() { this.ctx = null; this.sfx = true; this.bgm = true; this.iv = null; this.st = 0; this.on = false; }
+init() {
+try {
+if (!this.ctx) {
+const AC = window.AudioContext || window.webkitAudioContext;
+if (AC) this.ctx = new AC();
+}
+if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+} catch (e) {}
+}
+tone(t, f1, f2, d, v, dl = 0, ff = 0) {
+if (!this.sfx || !this.ctx) return;
+try {
+const n = this.ctx.currentTime + dl, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+o.type = t; o.frequency.setValueAtTime(f1, n);
+if (f2) o.frequency.exponentialRampToValueAtTime(f2, n + d);
+g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.001, n + d);
+if (ff) {
+const f = this.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(ff, n);
+o.connect(f); f.connect(g);
+} else o.connect(g);
+g.connect(this.ctx.destination); o.start(n); o.stop(n + d + .01);
+} catch (e) {}
+}
+noise(d, v, hp = 1e3) {
+if (!this.sfx || !this.ctx) return;
+try {
+const b = this.ctx.createBuffer(1, F(this.ctx.sampleRate * d), this.ctx.sampleRate), dt = b.getChannelData(0);
+for (let i = 0; i < dt.length; i++) dt[i] = R() * 2 - 1;
+const s = this.ctx.createBufferSource(); s.buffer = b;
+const f = this.ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp;
+const g = this.ctx.createGain(); g.gain.setValueAtTime(v, this.ctx.currentTime);
+g.gain.exponentialRampToValueAtTime(.001, this.ctx.currentTime + d);
+s.connect(f); f.connect(g); g.connect(this.ctx.destination); s.start();
+} catch (e) {}
+}
+bgmNote(t, f, d, v) {
+if (!this.bgm || !this.ctx || !f) return;
+try {
+const n = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+o.type = t; o.frequency.setValueAtTime(f, n);
+g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.001, n + d);
+o.connect(g); g.connect(this.ctx.destination); o.start(n); o.stop(n + d + .01);
+} catch (e) {}
+}
+startBGM() {
+this.on = true; if (!this.bgm) return; this.init();
+if (this.iv) clearInterval(this.iv);
+const bs =;
+const ld =;
+this.iv = setInterval(() => {
+if (!this.on || !this.bgm) return;
+const i = this.st % 16;
+this.bgmNote('triangle', bs[i], .18, .05);
+if (ld[i]) this.bgmNote('square', ld[i], .16, .025);
+this.st++;
+}, 210);
+}
+stopBGM() { this.on = false; if (this.iv) { clearInterval(this.iv); this.iv = null; } }
+shoot(w) {
+this.init();
+if (w === 0) { this.tone('sawtooth', 520, 110, .11, .16); this.noise(.07, .12, 1200); }
+else if (w === 1) { this.tone('square', 420, 90, .09, .14); this.noise(.05, .1, 1500); }
+else if (w === 2) { this.tone('sawtooth', 260, 55, .22, .22); this.noise(.18, .22, 600); }
+else if (w === 3) { this.tone('sawtooth', 900, 140, .32, .24); this.noise(.25, .18, 2200); }
+else { this.tone('sine', 300, 650, .12, .15); }
+}
+hit(kill) { this.tone('triangle', kill ? 880 : 620, kill ? 1320 : 420, kill ? .16 : .07, .16); }
+boom() { this.tone('sawtooth', 120, 28, .45, .3); this.noise(.42, .28, 200); }
+heal() { this.tone('sine', 523, 784, .18, .15); this.tone('sine', 659, 1046, .22, .15, .09); }
+slide() { this.noise(.25, .12, 800); }
+}
+const snd = new SoundEngine();
+let selectedStage = 'realistic';
+let isPlaying = false, isNight = false, mapExpanded = false;
+let score = 0, kills = 0, level = 1, nextLvScore = 1500, nextBossScore = 2500, srUnlocked = false;
+let atkMult = 1.0, enemyAtkMult = 1.0;
+let hp = 100, maxHp = 100, medkits = 0, grenades = 1;
+let chestTimer = 15, lastSpawnTick = 0, lastNightCheck = 0;
+const weapons = [
+{ name: '[1] HANDGUN', dmg: 28, mag: 12, maxMag: 12, res: 60, rate: .22, auto: false, spread: .012, pellets: 1, zoom: 65, unlocked: true },
+{ name: '[2] ASSAULT RIFLE', dmg: 20, mag: 30, maxMag: 30, res: 150, rate: .10, auto: true, spread: .022, pellets: 1, zoom: 60, unlocked: true },
+{ name: '[3] SHOTGUN', dmg: 16, mag: 6, maxMag: 6, res: 36, rate: .65, auto: false, spread: .085, pellets: 7, zoom: 70, unlocked: true },
+{ name: '[4] SNIPER RIFLE', dmg: 135, mag: 5, maxMag: 5, res: 25, rate: .95, auto: false, spread: .001, pellets: 1, zoom: 22, unlocked: false },
+{ name: '[5] TACTICAL KNIFE', dmg: 75, mag: 1, maxMag: 1, res: 999, rate: .35, auto: false, spread: 0, pellets: 1, zoom: 75, unlocked: true, melee: true }
+];
+let curW = 0, lastShot = 0, reloading = false, zoomed = false;
+let peer = null, isHost = true, hostConn = null;
+const conns = new Map();
+const allies = new Map();
+let myId = 'SOLO-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+function updateMemberBadge() {
+const cnt = 1 + (isHost ? conns.size : allies.size);
+$('member-badge').textContent = 現在: ${cnt} / 4 人;
+$('squad-count-text').textContent = cnt;
+if (allies.size > 0) {
+$('ally-hud').style.display = 'block';
+let html = '';
+allies.forEach((a, id) => {
+const st = a.down ? '[DOWN! 蘇生待ち]' : HP:${M.max(0, F(a.hp))};
+html += <div>● ${id.slice(0, 6)}: ${st}</div>;
 });
+$('ally-list').innerHTML = html;
+} else {
+$('ally-hud').style.display = 'none';
+}
+}
+function initPeer() {
+if (typeof Peer === 'undefined') {
+$('my-peer-id').textContent = myId;
+$('coop-status').textContent = '状態: オフラインモード（1人・CPU戦で出撃可能）';
+return;
+}
+try {
+const shortId = 'SC-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+peer = new Peer(shortId, { debug: 0 });
+peer.on('open', id => {
+myId = id;
+$('my-peer-id').textContent = id;
+$('coop-status').textContent = '状態: 待機中（部屋ID共有で最大4人協力OK / 1人でも即出撃OK）';
+});
+peer.on('connection', c => {
+if (!isHost || conns.size >= 3) { c.close(); return; }
+setupConn(c, true);
+});
+peer.on('error', () => {
+$('my-peer-id').textContent = myId;
+$('coop-status').textContent = '状態: オフライン/ソロ待機中（通信制限環境のためソロモードで出撃できます）';
+});
+} catch (e) {
+$('my-peer-id').textContent = myId;
+$('coop-status').textContent = '状態: ソロ待機中（いつでも出撃できます）';
+}
+}
+function setupConn(c, asHost) {
+c.on('open', () => {
+if (asHost) {
+conns.set(c.peer, c);
+$('coop-status').textContent = 状態: ホスト稼働中（参加者 +${conns.size}人）;
+c.send({ t: 'init', stg: selectedStage, score, isNight });
+} else {
+isHost = false; hostConn = c;
+$('coop-status').textContent = 状態: 部屋 [${c.peer}] に参加中！ホストの出撃を待機または出撃を押してください;
+}
+if (!allies.has(c.peer)) spawnAllyMesh(c.peer);
+updateMemberBadge();
+});
+c.on('data', d => handleNetData(c.peer, d));
+c.on('close', () => {
+conns.delete(c.peer);
+removeAllyMesh(c.peer);
+if (!asHost) { isHost = true; hostConn = null; }
+updateMemberBadge();
+});
+}
+function broadcast(data, exceptId = null) {
+try {
+if (isHost) {
+conns.forEach((c, id) => { if (id !== exceptId && c.open) c.send(data); });
+} else if (hostConn && hostConn.open) {
+hostConn.send(data);
+}
+} catch (e) {}
+}
+function handleNetData(fromId, d) {
+if (!d || !d.t) return;
+if (d.t === 'init') {
+selectStageCard(d.stg);
+if (d.score > score) addScore(d.score - score, false);
+} else if (d.t === 'start') {
+selectStageCard(d.stg);
+if (!isPlaying) startGame(false);
+} else if (d.t === 'pos') {
+let a = allies.get(d.id || fromId);
+if (!a) a = spawnAllyMesh(d.id || fromId);
+a.x = d.x; a.y = d.y; a.z = d.z; a.ry = d.ry; a.hp = d.hp; a.down = d.down;
+if (a.mesh) {
+a.mesh.position.set(a.x, a.y - 1.5, a.z);
+a.mesh.rotation.y = a.ry;
+a.mesh.rotation.z = a.down ? M.PI / 2 : 0;
+}
+if (isHost) broadcast(d, fromId);
+} else if (d.t === 'score') {
+if (d.s > score) addScore(d.s - score, false);
+if (isHost) broadcast(d, fromId);
+} else if (d.t === 'revive' && d.target === myId && hp <= 0) {
+hp = M.floor(maxHp * 0.6);
+snd.heal();
+showMsg('味方に蘇生された！HP回復！');
+}
+}
+$('copy-id-btn').addEventListener('click', () => {
+try { navigator.clipboard.writeText($('my-peer-id').textContent); } catch (e) {}
+$('coop-status').textContent = '状態: 部屋IDをコピーしました！友達に貼り付けて送ろう！';
+});
+$('join-btn').addEventListener('click', () => {
+const target = $('join-id-input').value.trim();
+if (!target || !peer) { $('coop-status').textContent = '状態: 通信未接続のためソロで出撃してください'; return; }
+try {
+const c = peer.connect(target);
+setupConn(c, false);
+$('coop-status').textContent = 状態: ${target} に接続中...;
+} catch (e) {}
+});
+function selectStageCard(stg) {
+selectedStage = stg;
+document.querySelectorAll('.stage-card').forEach(el => {
+el.classList.toggle('active', el.dataset.stg === stg);
+});
+}
+document.querySelectorAll('.stage-card').forEach(el => {
+el.addEventListener('click', () => selectStageCard(el.dataset.stg));
+});
+function loadAndRenderResults(curStats = null) {
+let prev = null, best = null;
+try {
+prev = JSON.parse(localStorage.getItem('sc_prev') || 'null');
+best = JSON.parse(localStorage.getItem('sc_best') || 'null');
+} catch (e) {}
+if (curStats) {
+if (!best) best = { ...curStats };
+else {
+best.score = M.max(best.score, curStats.score);
+best.kills = M.max(best.kills, curStats.kills);
+best.lv = M.max(best.lv, curStats.lv);
+}
+try {
+localStorage.setItem('sc_prev', JSON.stringify(curStats));
+localStorage.setItem('sc_best', JSON.stringify(best));
+} catch (e) {}
+$('result-box').style.display = 'block';
+const rows = [
+['スコア', curStats.score, prev ? prev.score : '-', best.score],
+['撃破数', curStats.kills, prev ? prev.kills : '-', best.kills],
+['到達Lv', 'Lv.' + curStats.lv, prev ? 'Lv.' + prev.lv : '-', 'Lv.' + best.lv]
+];
+$('res-tbody').innerHTML = rows.map(r => <tr><td>${r[0]}</td><td style="color:#facc15">${r[1]}</td><td>${r[2]}</td><td style="color:#4ade80">${r[3]}</td></tr>).join('');
+}
+}
+const canvas = $('gameCanvas');
+const renderer = new T.WebGLRenderer({ canvas, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(M.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+const scene = new T.Scene();
+scene.background = new T.Color(0x7dd3fc);
+scene.fog = new T.FogExp2(0x7dd3fc, 0.008);
+const camera = new T.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 300);
+camera.rotation.order = 'YXZ';
+const hemiLight = new T.HemisphereLight(0xffffff, 0x475569, 0.85);
+scene.add(hemiLight);
+const dirLight = new T.DirectionalLight(0xfffbeb, 0.95);
+dirLight.position.set(40, 70, 30);
+dirLight.castShadow = true;
+scene.add(dirLight);
+const gunGroup = new T.Group();
+const gunBody = new T.Mesh(new T.BoxGeometry(0.12, 0.14, 0.45), new T.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.3 }));
+gunBody.position.set(0.24, -0.22, -0.45);
+const gunBarrel = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, 0.35, 8), new T.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8 }));
+gunBarrel.rotation.x = M.PI / 2;
+gunBarrel.position.set(0.24, -0.19, -0.68);
+const muzzleFlash = new T.Mesh(new T.SphereGeometry(0.08, 6, 6), new T.MeshBasicMaterial({ color: 0xfacc15 }));
+muzzleFlash.position.set(0.24, -0.19, -0.88);
+muzzleFlash.visible = false;
+gunGroup.add(gunBody, gunBarrel, muzzleFlash);
+camera.add(gunGroup);
+scene.add(camera);
+let worldGroup = new T.Group();
+scene.add(worldGroup);
+let obstacles = [];
+let ladders = [];
+let enemies = [];
+let chests = [];
+let projectiles = [];
+let particles = [];
+function addBox(w, h, d, x, y, z, col, solid = true) {
+const m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshStandardMaterial({ color: col, roughness: 0.85 }));
+m.position.set(x, y, z);
+m.castShadow = true; m.receiveShadow = true;
+worldGroup.add(m);
+if (solid) {
+obstacles.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, topY: y + h / 2, botY: y - h / 2 });
+}
+return m;
+}
+function addLadder(x, z, h) {
+const grp = new T.Group();
+const railMat = new T.MeshStandardMaterial({ color: 0xf59e0b });
+const l1 = new T.Mesh(new T.BoxGeometry(0.08, h, 0.08), railMat); l1.position.set(-0.35, h / 2, 0);
+const l2 = new T.Mesh(new T.BoxGeometry(0.08, h, 0.08), railMat); l2.position.set(0.35, h / 2, 0);
+grp.add(l1, l2);
+for (let y = 0.5; y < h; y += 0.6) {
+const rung = new T.Mesh(new T.BoxGeometry(0.7, 0.06, 0.06), railMat);
+rung.position.set(0, y, 0);
+grp.add(rung);
+}
+grp.position.set(x, 0, z);
+worldGroup.add(grp);
+ladders.push({ x, z, minY: 0, maxY: h + 0.5 });
+}
+function buildStage(type) {
+scene.remove(worldGroup);
+worldGroup = new T.Group();
+scene.add(worldGroup);
+obstacles = []; ladders = [];
+const groundCol = type === 'minecraft' ? 0x4ade80 : (type === 'fortress' ? 0x64748b : 0x65a30d);
+const ground = new T.Mesh(new T.PlaneGeometry(160, 160), new T.MeshStandardMaterial({ color: groundCol, roughness: 0.9 }));
+ground.rotation.x = -M.PI / 2;
+ground.receiveShadow = true;
+worldGroup.add(ground);
+const wallCol = type === 'minecraft' ? 0x78350f : (type === 'fortress' ? 0x334155 : 0xb45309);
+addBox(160, 12, 2, 0, 6, -80, wallCol);
+addBox(160, 12, 2, 0, 6, 80, wallCol);
+addBox(2, 12, 160, -80, 6, 0, wallCol);
+addBox(2, 12, 160, 80, 6, 0, wallCol);
+if (type === 'realistic') {
+$('hud-stage-name').textContent = 'リアルキャニオン';
+const rocks = [[-18,-18,8,5,8],[22,-15,10,4,6],[-25,20,7,6,9],[26,24,9,5,7],[0,-32,14,4,6],[0,32,12,3,5],[-38,0,6,7,12],[38,0,6,7,12]];
+rocks.forEach(r => addBox(r[2], r[3], r[4], r[0], r[3]/2, r[1], 0xd97706));
+addBox(8, 4, 8, 0, 2, -12, 0x92400e);
+addLadder(0, -7.8, 4.2);
+} else if (type === 'minecraft') {
+$('hud-stage-name').textContent = 'ボクセル・クラフト';
+for (let i = -30; i <= 30; i += 15) {
+if (i === 0) continue;
+addBox(4, 8, 4, i, 4, -20, 0x78350f);
+addBox(10, 4, 10, i, 9, -20, 0x16a34a);
+addBox(4, 8, 4, i, 4, 20, 0x78350f);
+addBox(10, 4, 10, i, 9, 20, 0x16a34a);
+}
+addBox(10, 5, 10, 0, 2.5, 0, 0xa8a29e);
+addLadder(0, 5.2, 5.2);
+} else {
+$('hud-stage-name').textContent = '階段と空中回廊の要塞';
+addBox(12, 6, 12, -20, 3, -20, 0x475569);
+addBox(12, 6, 12, 20, 3, -20, 0x475569);
+addBox(12, 6, 12, -20, 3, 20, 0x475569);
+addBox(12, 6, 12, 20, 3, 20, 0x475569);
+addBox(28, 0.8, 4, 0, 5.6, -20, 0x94a3b8);
+addBox(28, 0.8, 4, 0, 5.6, 20, 0x94a3b8);
+addBox(4, 0.8, 28, -20, 5.6, 0, 0x94a3b8);
+addBox(4, 0.8, 28, 20, 5.6, 0, 0x94a3b8);
+for (let s = 0; s < 6; s++) {
+addBox(4, 1, 2, -20, s + 0.5, -8 - s * 1.2, 0xcbd5e1);
+}
+addLadder(20, -13.8, 6.2);
+}
+}
+function spawnAllyMesh(id) {
+const grp = new T.Group();
+const body = new T.Mesh(new T.BoxGeometry(0.9, 1.5, 0.6), new T.MeshStandardMaterial({ color: 0x38bdf8 }));
+body.position.y = 0.75;
+const head = new T.Mesh(new T.BoxGeometry(0.6, 0.6, 0.6), new T.MeshStandardMaterial({ color: 0xfde047 }));
+head.position.y = 1.8;
+grp.add(body, head);
+scene.add(grp);
+const data = { x: 0, y: 1.7, z: 5, ry: 0, hp: 100, down: false, mesh: grp };
+allies.set(id, data);
+return data;
+}
+function removeAllyMesh(id) {
+const a = allies.get(id);
+if (a && a.mesh) scene.remove(a.mesh);
+allies.delete(id);
+}
+const player = { x: 0, y: 1.7, z: 12, vx: 0, vy: 0, vz: 0, yaw: 0, pitch: 0, onGround: true, slideTimer: 0, slideCooldown: 0 };
+const keys = {};
+let joyMove = { x: 0, y: 0 };
+window.addEventListener('keydown', e => {
+keys[e.code] = true;
+if (!isPlaying) return;
+if (e.code === 'Digit1') switchWeapon(0);
+if (e.code === 'Digit2') switchWeapon(1);
+if (e.code === 'Digit3') switchWeapon(2);
+if (e.code === 'Digit4') switchWeapon(3);
+if (e.code === 'Digit5') switchWeapon(4);
+if (e.code === 'KeyR') reloadWeapon();
+if (e.code === 'KeyG') throwGrenade();
+if (e.code === 'KeyF') useHealOrRevive();
+if (e.code === 'KeyM') toggleMap();
+if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') triggerSlide();
+if (e.code === 'Space' && player.onGround) { player.vy = 8.5; player.onGround = false; }
+});
+window.addEventListener('keyup', e => { keys[e.code] = false; });
+canvas.addEventListener('mousedown', e => {
+if (!isPlaying) return;
+if (document.pointerLockElement !== canvas) {
+try { canvas.requestPointerLock(); } catch (err) {}
+}
+if (e.button === 0) { keys['Mouse0'] = true; fireWeapon(); }
+if (e.button === 2) toggleZoom();
+});
+window.addEventListener('mouseup', e => { if (e.button === 0) keys['Mouse0'] = false; });
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+window.addEventListener('mousemove', e => {
+if (!isPlaying || document.pointerLockElement !== canvas) return;
+const sens = zoomed ? 0.0009 : 0.0022;
+player.yaw -= e.movementX * sens;
+player.pitch = M.max(-1.45, M.min(1.45, player.pitch - e.movementY * sens));
+});
+function setupMobileControls() {
+const stickZone = $('move-stick-zone'), stickKnob = $('move-stick-knob');
+let stickId = null;
+stickZone.addEventListener('touchstart', e => {
+e.preventDefault();
+const t = e.changedTouches[0]; stickId = t.identifier;
+}, { passive: false });
+stickZone.addEventListener('touchmove', e => {
+e.preventDefault();
+for (const t of e.changedTouches) {
+if (t.identifier === stickId) {
+const rect = stickZone.getBoundingClientRect();
+const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+let dx = t.clientX - cx, dy = t.clientY - cy;
+const dist = M.hypot(dx, dy), maxR = 45;
+if (dist > maxR) { dx = dx / dist * maxR; dy = dy / dist * maxR; }
+stickKnob.style.transform = translate(${dx}px, ${dy}px);
+joyMove.x = dx / maxR; joyMove.y = dy / maxR;
+}
+}
+}, { passive: false });
+const endStick = e => {
+for (const t of e.changedTouches) {
+if (t.identifier === stickId) {
+stickId = null; joyMove.x = 0; joyMove.y = 0;
+stickKnob.style.transform = 'translate(0px,0px)';
+}
+}
+};
+stickZone.addEventListener('touchend', endStick);
+stickZone.addEventListener('touchcancel', endStick);
+const lookZone = $('look-pad-zone');
+let lookId = null, lastLX = 0, lastLY = 0;
+lookZone.addEventListener('touchstart', e => {
+e.preventDefault();
+const t = e.changedTouches[0]; lookId = t.identifier; lastLX = t.clientX; lastLY = t.clientY;
+}, { passive: false });
+lookZ
